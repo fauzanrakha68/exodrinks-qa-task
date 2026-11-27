@@ -43,7 +43,7 @@ Automated test untuk web (SauceDemo) dan API (JSONPlaceholder) menggunakan Playw
 ## Instalasi
 
 ```bash
-git clone https://github.com/<username-github-kamu>/exodrinks-qa-task.git
+git clone https://github.com/fauzanrakha68/exodrinks-qa-task.git
 cd exodrinks-qa-task
 npm install
 npx playwright install chromium
