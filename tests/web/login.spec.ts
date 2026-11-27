@@ -1,12 +1,13 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
+import { validUser, invalidPasswordUser } from '../../data/users';
 
 test.describe('Login', () => {
   test('login berhasil dengan akun valid', async ({ page }) => {
     const loginPage = new LoginPage(page);
 
     await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.login(validUser.username, validUser.password);
 
     await expect(page).toHaveURL(/inventory\.html/);
     await expect(page.getByTestId('title')).toHaveText('Products');
@@ -17,7 +18,7 @@ test.describe('Login', () => {
     const loginPage = new LoginPage(page);
 
     await loginPage.goto();
-    await loginPage.login('standard_user', 'password_salah');
+    await loginPage.login(invalidPasswordUser.username, invalidPasswordUser.password);
 
     await expect(loginPage.errorMessage).toBeVisible();
     await expect(loginPage.errorMessage).toContainText(
