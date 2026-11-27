@@ -73,9 +73,12 @@ npm run report
 ```
 .
 ├── .github/workflows/playwright.yml   # Konfigurasi GitHub Actions
+├── data/                              # Data test (akun yang dipakai)
+│   └── users.ts
 ├── pages/                             # Page Object (selector dan aksi tiap halaman)
 │   ├── LoginPage.ts
-│   └── InventoryPage.ts
+│   ├── InventoryPage.ts
+│   └── CartPage.ts
 ├── tests/
 │   ├── web/                           # Test web
 │   │   ├── login.spec.ts
